@@ -3,8 +3,8 @@ import { getDb } from "./db";
 import { now } from "./utils";
 import type { SessionUser } from "./auth";
 
-export const TOKEN_TTL_MS = 90 * 86400_000;
-export const MAX_ACTIVE_TOKENS = 10;
+const TOKEN_TTL_MS = 90 * 86400_000;
+const MAX_ACTIVE_TOKENS = 10;
 
 export function generateToken(): string {
   return "ahp_" + randomBytes(32).toString("base64url");

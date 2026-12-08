@@ -56,7 +56,7 @@ export function TrayProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-export function useTray() {
+function useTray() {
   const ctx = useContext(Ctx);
   if (!ctx) throw new Error("useTray must be used inside TrayProvider");
   return ctx;

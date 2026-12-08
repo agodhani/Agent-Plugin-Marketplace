@@ -4,7 +4,7 @@ import { StarRow } from "./stars";
 import { AgentRotator, HeroCtas, NumberTicker } from "./hero-client";
 import { HeroTerminal, type TerminalItem } from "./hero-terminal";
 
-export interface HeroFloatItem {
+interface HeroFloatItem {
   name: string;
   type: string;
   rating_avg: number;

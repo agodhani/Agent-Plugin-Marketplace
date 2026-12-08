@@ -18,7 +18,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={{ ids, has: (id) => ids.includes(id), toggle: (id) => setIds((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id])) }}>{children}</Ctx.Provider>;
 }
 
-export function useFavorites() {
+function useFavorites() {
   const c = useContext(Ctx);
   if (!c) throw new Error("useFavorites must be inside FavoritesProvider");
   return c;

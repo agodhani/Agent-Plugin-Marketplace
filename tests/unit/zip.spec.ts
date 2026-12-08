@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
-import { createZip, readZip, ZipError } from "../../lib/zipstore";
+import { createZip, readZip } from "../../lib/zipstore";
 
 const LIMITS = { maxEntries: 500, maxTotalBytes: 50 * 1024 * 1024 };
 const FX = path.join(__dirname, "..", "fixtures");

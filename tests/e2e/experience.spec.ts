@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { ADMIN, ALICE, login } from "./helpers";
+import { ALICE, login } from "./helpers";
 
 test.describe("premium experience", () => {
   test("⌘K palette opens via keyboard, searches, and Enter navigates", async ({ page }) => {
@@ -198,7 +198,6 @@ test.describe("premium experience", () => {
   test("submit shows the governance pipeline steps", async ({ page }) => {
     await login(page, ALICE.email, ALICE.password);
     await page.goto("/submit");
-    const steps = page.getByRole("list", { name: "Governance pipeline" }).or(page.locator('ol[aria-label="Governance pipeline"]'));
     for (const name of ["Upload", "Validation scan", "Security scan", "Risk score", "Admin review"]) {
       await expect(page.locator('ol[aria-label="Governance pipeline"]').getByText(name, { exact: true })).toBeVisible();
     }

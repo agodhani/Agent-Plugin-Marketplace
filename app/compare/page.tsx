@@ -15,10 +15,6 @@ interface Row {
   verified_at: string | null;
 }
 
-function Row_({ label, children }: { label: string; children: React.ReactNode }) {
-  return children;
-}
-
 export default async function ComparePage({ searchParams }: { params: Promise<never>; searchParams: Promise<{ ids?: string }> }) {
   const { ids } = await searchParams;
   const list = (ids ?? "").split(",").map(Number).filter((n) => Number.isInteger(n) && n > 0).slice(0, 3);
@@ -45,7 +41,6 @@ export default async function ComparePage({ searchParams }: { params: Promise<ne
     r.teams = (db.prepare(`SELECT t.name FROM team_usage tu JOIN teams t ON t.id=tu.team_id WHERE tu.plugin_id=?`).all(r.id) as { name: string }[]).map((t) => t.name);
   }
   const items = list.map((id) => rows.find((r) => r.id === id)).filter(Boolean) as Row[];
-  if (items.length < 2) notFound();
 
   const perm = (r: Row) => { try { return JSON.parse(r.permissions) as string[]; } catch { return []; } };
   const spec: { label: string; cell: (r: Row) => React.ReactNode }[] = [

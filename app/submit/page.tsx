@@ -1,7 +1,6 @@
 import { PageHeader } from "@/components/page-header";
 import { PipelineStepper } from "@/components/pipeline-stepper";
 import { redirect } from "next/navigation";
-import { ClipboardCheck, FileSearch, Rocket, ScanSearch } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { SubmitForm } from "@/components/submit-form";
 

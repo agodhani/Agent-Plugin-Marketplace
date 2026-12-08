@@ -1,5 +1,5 @@
 export const PLUGIN_TYPES = ["skill", "mcp", "plugin", "documentation"] as const;
-export type PluginType = (typeof PLUGIN_TYPES)[number];
+type PluginType = (typeof PLUGIN_TYPES)[number];
 
 export const TYPE_META: Record<PluginType, { label: string; hint: string }> = {
   skill: { label: "Skill", hint: "SKILL.md or skill.json based agent skill" },
