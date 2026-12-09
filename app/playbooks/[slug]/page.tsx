@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ListChecks, Pencil } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
-import { getPlaybookBySlug, myPlaybooks } from "@/lib/queries";
+import { getPlaybookBySlug } from "@/lib/queries";
 import { TypeBadge } from "@/components/badges";
 import { CopyButton, ShareButton } from "@/components/copy-button";
 import { PluginCard } from "@/components/plugin-card";

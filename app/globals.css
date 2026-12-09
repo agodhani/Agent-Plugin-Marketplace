@@ -239,7 +239,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .enter, .reveal, .aurora, .marquee-track, .shimmer-text, .skeleton,
   .conic-border, .pulse-dot, .bump, .float-a, .float-b, .palette-panel, .palette-overlay,
-  .spotlight::after, .shine, .nav-sheet, .nav-sheet-overlay {
+  .spotlight::after, .shine, .nav-sheet {
     animation: none !important;
     transition: none !important;
   }

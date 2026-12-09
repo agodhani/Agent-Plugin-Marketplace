@@ -3,7 +3,6 @@ import { createZip } from "../../lib/zipstore";
 
 export const ADMIN = { email: "admin@acme.dev", password: "admin123" };
 export const ALICE = { email: "alice@acme.dev", password: "password123" };
-export const BOB = { email: "bob@acme.dev", password: "password123" };
 
 export async function login(page: Page, email = ADMIN.email, password = ADMIN.password) {
   await page.goto("/login");

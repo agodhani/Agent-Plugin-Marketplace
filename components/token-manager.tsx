@@ -8,7 +8,7 @@ import { CopyButton } from "./copy-button";
 import { createTokenAction, revokeTokenAction } from "@/lib/actions";
 import { fmtDate } from "@/lib/utils";
 
-export interface TokenRow {
+interface TokenRow {
   id: number;
   name: string;
   prefix: string;

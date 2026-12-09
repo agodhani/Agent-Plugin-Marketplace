@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import { Readable } from "node:stream";
-import path from "node:path";
 import { NextRequest } from "next/server";
 import { getRequestUser } from "@/lib/auth";
 import { getDb } from "@/lib/db";

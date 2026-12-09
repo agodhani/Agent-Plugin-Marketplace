@@ -21,7 +21,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
   return <CompareCtx.Provider value={value}>{children}</CompareCtx.Provider>;
 }
 
-export function useCompare() {
+function useCompare() {
   const c = useContext(CompareCtx);
   if (!c) throw new Error("useCompare must be inside CompareProvider");
   return c;

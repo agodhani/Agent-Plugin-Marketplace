@@ -510,7 +510,6 @@ export function seedPlaybooksIfEmpty(db: DatabaseSync) {
   const insItem = db.prepare(
     `INSERT OR IGNORE INTO playbook_items (playbook_id, plugin_id, position, added_by, created_at) VALUES (?, ?, ?, ?, ?)`
   );
-  const setVerified = db.prepare(`UPDATE plugins SET verified_at = ?, verified_by = ? WHERE id = ?`);
   const insAudit = db.prepare(
     `INSERT INTO audit_log (actor_id, actor_name, action, entity_type, entity_id, entity_name, details, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`

@@ -92,12 +92,11 @@ export async function createTeamAction(_prev: ActionState, formData: FormData): 
   if (db.prepare(`SELECT id FROM teams WHERE name = ?`).get(name)) {
     return { error: "A team with that name already exists." };
   }
-  const teamId = tx(() => {
+  tx(() => {
     const res = db.prepare(`INSERT INTO teams (name, description, created_at) VALUES (?, ?, ?)`).run(name, description, now());
     const tid = Number(res.lastInsertRowid);
     db.prepare(`INSERT INTO team_members (team_id, user_id, role) VALUES (?, ?, 'admin')`).run(tid, user.id);
     audit(user, "team_created", "team", tid, name);
-    return tid;
   });
   redirect("/teams");
 }
@@ -240,7 +239,7 @@ export async function createPlaybookAction(_prev: ActionState, formData: FormDat
 
   const db = getDb();
   const slug = uniquePlaybookSlug(name);
-  const pbId = tx(() => {
+  tx(() => {
     const res = db
       .prepare(`INSERT INTO playbooks (slug, name, description, author_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)`)
       .run(slug, name, description, user.id, now(), now());
@@ -250,7 +249,6 @@ export async function createPlaybookAction(_prev: ActionState, formData: FormDat
     );
     items.forEach((pluginId, i) => insItem.run(id, pluginId, i, user.id, now()));
     audit(user, "playbook_created", "playbook", id, name, { items: items.length });
-    return id;
   });
   redirect(`/playbooks/${slug}`);
 }

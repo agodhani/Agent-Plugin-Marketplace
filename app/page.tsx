@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Clock, ListChecks, PackageSearch, Star, TrendingUp } from "lucide-react";
+import { ArrowRight, PackageSearch } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { allTags, getPlaybookBySlug, listPlaybooks, listPlugins, catalogStats, teamNames, countPlugins, PAGE_SIZE } from "@/lib/queries";
 import { PluginCard } from "@/components/plugin-card";

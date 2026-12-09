@@ -128,7 +128,7 @@ export function NavbarClient({ user }: { user: { name: string; is_admin: number 
   );
 }
 
-export function MobileNav({ user }: { user: { name: string; is_admin: number } | null }) {
+function MobileNav({ user }: { user: { name: string; is_admin: number } | null }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isActive = (href: string) =>
